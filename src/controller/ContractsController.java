@@ -22,28 +22,11 @@ import java.util.Scanner;
  *
  */
 
-
 public class ContractsController {
     private ContractsRepository contractsRepository;
 
-    /**
-     * Основной конструктор с внедрением зависимости.
-     * Позволяет передавать конкретную реализацию репозитория,
-     * что упрощает тестирование и повышает гибкость кода.
-     *
-     * @param contractsRepository репозиторий для работы с данными контрактов
-     */
-    public ContractsController(ContractsRepository contractsRepository) {
-        this.contractsRepository = contractsRepository;
-    }
-
-    /**
-     * Конструктор по умолчанию.
-     * Создает новый экземпляр репозитория для использования контроллером.
-     * Упрощает создание контроллера в простых случаях.
-     */
     public ContractsController() {
-        this.contractsRepository = new ContractsRepository();
+        this.contractsRepository = ContractsRepository.getInstance();
     }
 
     /**

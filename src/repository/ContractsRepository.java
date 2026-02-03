@@ -8,21 +8,21 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-/**
- * Репозиторий для управления контрактами в системе.
- * Обеспечивает хранение, поиск, добавление, удаление и обновление контрактов.
- * Использует две синхронизированные структуры данных:
- * - ArrayList<Contract> для сохранения порядка и итераций
- * - HashMap<String, Contract> для быстрого поиска по номеру контракта (O(1))
- *
- * Реализует паттерн Repository для отделения бизнес-логики от механизма хранения данных.
- * Все операции с данными контрактов должны выполняться через этот репозиторий.
- *
- */
 
 public class ContractsRepository {
     private ArrayList<Contract> contracts = new ArrayList<>();
     private Map<String, Contract> contractsAndContractNumberMap =  new HashMap<>();
+
+    private static ContractsRepository instance;
+
+    public static ContractsRepository getInstance() {
+        if (instance != null) {
+            return instance;
+        } else {
+            instance = new ContractsRepository();
+            return instance;
+        }
+    }
 
     /**
      * Возвращает форматированную строку с информацией о всех контрактах в системе
