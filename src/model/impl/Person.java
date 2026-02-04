@@ -2,14 +2,14 @@ package model.impl;
 
 import model.entity.AbstractEntity;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 public class Person extends AbstractEntity {
     String firstName;
     String lastName;
-    LocalDateTime birthDate;
+    LocalDate birthDate;
 
-    public Person(String firstName, String lastName, LocalDateTime birthDate) {
+    public Person(String firstName, String lastName, LocalDate birthDate) {
         super();
         this.firstName = firstName;
         this.lastName = lastName;
@@ -32,11 +32,11 @@ public class Person extends AbstractEntity {
         this.lastName = lastName;
     }
 
-    public LocalDateTime getBirthDate() {
+    public LocalDate getBirthDate() {
         return birthDate;
     }
 
-    public void setBirthDate(LocalDateTime birthDate) {
+    public void setBirthDate(LocalDate birthDate) {
         this.birthDate = birthDate;
     }
 
